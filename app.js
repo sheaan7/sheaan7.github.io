@@ -13,7 +13,7 @@ function pintarMemor(p) {
 function pintar() {
   pendiente = false;
   for (const escena of escenas) {
-    const recorrido = (escena.offsetHeight - innerHeight) * 0.85; // el resto deja ver el final
+    const recorrido = (escena.offsetHeight - escena.firstElementChild.offsetHeight) * 0.85; // el resto deja ver el final
     const t = quieto.matches || recorrido <= 0 ? 1 : Math.min(1, Math.max(0, -escena.getBoundingClientRect().top / recorrido));
     escena.style.setProperty('--p', escena === memor ? t : t * t * (3 - 2 * t));
     if (escena === memor) pintarMemor(t);

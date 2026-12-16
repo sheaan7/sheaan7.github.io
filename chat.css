@@ -7,7 +7,7 @@
 .wa-cab :is(p,div)>span{color:var(--wa-tenue);font-size:.84rem}
 .wa-foto{flex:none;display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;overflow:hidden;background:#0a0a0a;color:#f2f2f2;font-size:.85rem;font-weight:600}
 .wa-foto img{display:block}
-.wa-hilo{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:.4rem;padding:1rem .9rem}
+.wa-hilo{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:.4rem;padding:1rem .9rem}
 .msj{position:relative;max-width:84%;align-self:flex-start;padding:.4rem .6rem;background:var(--wa-ellos);color:var(--wa-texto);border-radius:8px;box-shadow:0 1px 1px rgb(0 0 0/.14)}
 .msj.mio{align-self:flex-end;background:var(--wa-mio)}
 .msj{border-top-left-radius:0}

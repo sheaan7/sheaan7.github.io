@@ -3,6 +3,7 @@ import { listaPaises, paisDeZona } from './paises.js';
 const $ = id => document.getElementById(id);
 let asistente;
 const filas = new Map();
+const tactil = matchMedia('(pointer: coarse)'); // al tocar una opción, enfocar el campo abriría el teclado
 
 const TIC = document.createRange().createContextualFragment('<svg class="tic" viewBox="0 0 18 11" aria-hidden="true"><path d="M1 6l3.5 3.5L12 1.5M6.5 8l1.5 1.5L16 1.5"/></svg>').firstChild;
 
@@ -29,7 +30,7 @@ function mostrar({ textos, opciones, evento }) {
   textos.forEach(t => burbuja(t));
   $('opciones').replaceChildren(...opciones.map(o => {
     const b = document.createElement('button');
-    b.type = 'button'; b.textContent = o; b.onclick = () => { enviar(o); $('mensaje').focus({ preventScroll: true }); };
+    b.type = 'button'; b.textContent = o; b.onclick = () => { enviar(o); $(tactil.matches ? 'hilo' : 'mensaje').focus({ preventScroll: true }); };
     return b;
   }));
   $('hilo').scrollTop = $('hilo').scrollHeight;

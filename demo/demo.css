@@ -9,8 +9,9 @@
 .opciones{display:flex;flex-wrap:wrap;gap:.5rem;padding:0 1rem .8rem}
 .opciones button{font:inherit;min-height:2.75rem;padding:.4rem 1rem;border:0;border-radius:8px;background:var(--wa-ellos);color:light-dark(#006b57,#3cd6b4);font-weight:600;box-shadow:0 1px 1px rgb(0 0 0/.14);cursor:pointer}
 .opciones button:hover{text-decoration:underline}
+@media(max-width:44rem){.opciones{flex-wrap:nowrap;overflow-x:auto}.opciones button{flex:none}}
 form{display:flex;gap:.5rem;padding:.6rem}
-input{flex:1;min-width:0;font:inherit;padding:.7rem 1.1rem;border:1px solid var(--wa-tenue);border-radius:999px;background:var(--wa-cab);color:var(--wa-texto)}
+input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:.7rem 1.1rem;border:1px solid var(--wa-tenue);border-radius:999px;background:var(--wa-cab);color:var(--wa-texto)}
 input::placeholder{color:var(--wa-tenue);opacity:1}
 form button{flex:none;display:grid;place-items:center;width:3rem;height:3rem;border:0;border-radius:50%;background:var(--wa-verde);cursor:pointer}
 form svg{width:1.4rem;fill:light-dark(#fff,#0b141a)}
@@ -22,6 +23,6 @@ form svg{width:1.4rem;fill:light-dark(#fff,#0b141a)}
 .vacia,.aviso-demo{color:var(--gris)}
 .aviso-demo{margin-top:1.4rem;font-size:.95rem}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:52rem){.demo{grid-template-columns:1fr;padding-top:5rem}.charla{height:calc(100svh - 17rem);min-height:22rem}}
+@media(max-width:52rem){.demo{grid-template-columns:1fr;padding-top:5rem}.charla{height:calc(100svh - 17rem);min-height:25rem}}
 .pais{margin-top:.8rem}
 #pais{max-width:100%}

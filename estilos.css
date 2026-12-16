@@ -61,8 +61,8 @@ h1{font-size:clamp(2.2rem,5vw,4.3rem);margin-bottom:1.2rem}
 .proyecto{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:2rem 3rem;align-items:center;padding:3rem 0;border-bottom:1px solid var(--linea)}
 .proyecto:last-child{border:0}
 .proyecto img:not(.logo){width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--linea)}
-/* el logo de la finca es claro: fondo negro en los dos temas */
-.proyecto img.cliente{aspect-ratio:16/10;object-fit:contain;padding:6%;background:#0a0a0a}
+/* rojo vino de la marca de la finca, igual en los dos temas */
+.proyecto img.cliente{aspect-ratio:16/10;object-fit:contain;padding:6%;background:#661514;border-color:#661514}
 .stack{margin:.8rem 0}
 .proceso{padding-top:0}
 .proceso ol{padding:0;list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:2rem 3rem}
@@ -76,6 +76,25 @@ h1{font-size:clamp(2.2rem,5vw,4.3rem);margin-bottom:1.2rem}
 footer{color:var(--gris);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding:1.5rem clamp(1rem,5vw,4rem);font-size:.92rem}
 .lema{font-style:italic;text-decoration:underline;text-underline-offset:.2em}
 
-@media(max-width:44rem){.barra nav a:not(.boton){display:none}.barra nav{gap:.6rem}.proyecto,.prueba{grid-template-columns:1fr}.titular{top:5.5rem;transform:none;width:calc(100% - 2rem)}.titular>p{font-size:1rem}.trazos{top:auto;bottom:1.5rem;right:50%;transform:translateX(50%);width:min(19rem,38svh)}}
+@media(max-width:44rem){.barra nav a:not(.boton){display:none}.barra nav{gap:.6rem}.proyecto,.prueba{grid-template-columns:1fr}}
+/* Móvil y tableta vertical: el texto va arriba y el logo ocupa solo el hueco que queda, sin pisar los enlaces */
+@media(max-width:44rem),(max-width:60rem) and (orientation:portrait){
+#inicio .fijo{display:flex;flex-direction:column;padding-top:5.2rem}
+.titular{position:static;transform:none;width:auto;padding-inline:clamp(1rem,5vw,4rem)}
+.titular>p{font-size:1rem}
+.titular .acciones{gap:.8rem .9rem;margin-top:1.2rem;font-size:.95rem}
+.titular .boton{padding:.8rem 1rem}
+.trazos{position:static;order:1;flex:1 1 0;min-height:0;width:100%;transform:none;padding:1.5rem 0;overflow:hidden;mask:linear-gradient(transparent,#000 1.5rem calc(100% - 1.5rem),transparent)}
+}
+@media(max-width:44rem){
+/* 16px: por debajo, iOS amplía la página al tocar el campo */
+#tema,#pais{font-size:16px}
+.escena{height:190vh}.memor{height:360vh}
+.bloque{padding-block:3.5rem}.prueba,.proceso{padding-top:0}
+.proyecto{gap:1.5rem;padding:2.25rem 0}
+.proyecto img:not(.logo,.cliente){aspect-ratio:1;object-fit:cover;object-position:0 0}
+.prueba .movil{min-height:0}
+}
+@media(max-width:25rem){.barra{gap:.5rem}.barra nav{gap:.4rem;font-size:.85rem}.marca{gap:.35rem;font-size:1rem}.trazo{width:1.7rem;height:1.7rem}.boton.chico{padding:.55rem .6rem}#tema{width:5.2rem;padding-inline:.25rem}}
 @media(max-width:52rem){.memor-caja{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:1rem;padding-top:5rem}.memor .movil{height:100%}.memor .tenue,.anima .intro{display:none}.anima .flujo{display:grid;margin:.6rem 0 0}.anima .flujo li{grid-area:1/1;padding-block:.2rem}.anima .flujo li:not(.actual){visibility:hidden}.anima .papel{display:none}}
-@media(prefers-reduced-motion:reduce),(max-height:34rem){html{scroll-behavior:auto}#inicio{height:100svh;min-height:34rem}.memor{height:auto}.memor .fijo{position:relative;height:auto}.memor .movil{height:auto}*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce),(max-height:34rem){html{scroll-behavior:auto}#inicio{height:max(100svh,32rem)}#inicio .fijo{position:relative;height:100%}.memor{height:auto}.memor .fijo{position:relative;height:auto}.memor .movil{height:auto}*{transition:none!important;animation:none!important}}
