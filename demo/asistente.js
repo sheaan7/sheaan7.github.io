@@ -1,8 +1,10 @@
 // Asistente de citas de un negocio ficticio. Funciona por reglas, sin servidor ni IA.
+import { preciosDe } from './paises.js';
+
 export const SERVICIOS = {
-  corte: { nombre: 'Corte', precio: 18, busca: /\b(cort\w*|pelo|flequillo)\b/ },
-  color: { nombre: 'Color', precio: 45, busca: /\b(color|tinte|mechas|tenir\w*)\b/ },
-  barba: { nombre: 'Barba', precio: 12, busca: /\b(barba|afeitad\w*)\b/ },
+  corte: { nombre: 'Corte', busca: /\b(cort\w*|pelo|flequillo)\b/ },
+  color: { nombre: 'Color', busca: /\b(color|tinte|mechas|tenir\w*)\b/ },
+  barba: { nombre: 'Barba', busca: /\b(barba|afeitad\w*)\b/ },
 };
 const HORAS = ['10:00', '11:30', '13:00', '16:00', '17:30', '19:00'];
 const DIAS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
@@ -11,7 +13,8 @@ const plano = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const clave = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 export const fechaLarga = d => d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
 
-export function crearAsistente(reloj = () => new Date()) {
+export function crearAsistente(reloj = () => new Date(), pais = 'ES') {
+  const precios = preciosDe(pais);
   const citas = [];
   let cita = {}, paso = null;
 
@@ -65,7 +68,7 @@ export function crearAsistente(reloj = () => new Date()) {
     if (!cita.nombre) { paso = 'nombre'; return di('¿A nombre de quién la apunto?'); }
     paso = 'confirmar';
     const s = SERVICIOS[cita.servicio];
-    return di(`${s.nombre}, ${fechaLarga(cita.dia)} a las ${cita.hora}, a nombre de ${cita.nombre}. Son ${s.precio} €. ¿Lo confirmo?`, ['Sí, confirmar', 'Cambiar la hora']);
+    return di(`${s.nombre}, ${fechaLarga(cita.dia)} a las ${cita.hora}, a nombre de ${cita.nombre}. Son ${precios[cita.servicio]}. ¿Lo confirmo?`, ['Sí, confirmar', 'Cambiar la hora']);
   }
 
   function responder(original) {
@@ -80,7 +83,7 @@ export function crearAsistente(reloj = () => new Date()) {
         : { textos: ['No encuentro ninguna cita tuya en esta conversación.'], opciones: ['Pedir cita'] };
     }
     const info = [];
-    if (/\b(precios?|cuanto|cuesta\w*|vale|tarifas?)\b/.test(texto)) info.push(Object.values(SERVICIOS).map(s => `${s.nombre}: ${s.precio} €`).join('\n'));
+    if (/\b(precios?|cuanto|cuesta\w*|vale|tarifas?)\b/.test(texto)) info.push(Object.entries(SERVICIOS).map(([id, s]) => `${s.nombre}: ${precios[id]}`).join('\n'));
     if (/\b(horarios?|abris|abren|abierto|cerrais|cierran|que hora)\b/.test(texto)) info.push('Abrimos de martes a sábado, de 10:00 a 14:00 y de 16:00 a 20:00.');
     if (/\b(donde|direccion|ubicacion|llegar|aparcar)\b/.test(texto)) info.push('Estamos en la calle de Ejemplo, 12. Hay un aparcamiento público a dos minutos.');
     const datos = leer(texto);
@@ -90,7 +93,7 @@ export function crearAsistente(reloj = () => new Date()) {
       return paso || cita.servicio ? seguir(info) : { textos: info, opciones: ['Pedir cita'] };
     }
     if (paso === 'confirmar' && /^(si|vale|ok|perfecto|confirm\w*|correcto|claro)\b/.test(texto)) {
-      const hecha = { ...cita };
+      const hecha = { ...cita, precio: precios[cita.servicio] };
       citas.push(hecha); cita = {}; paso = null;
       return { textos: [`¡Hecho, ${hecha.nombre}! Te espero el ${fechaLarga(hecha.dia)} a las ${hecha.hora}.`, 'Te avisaré dos horas antes.'], opciones: ['¿Dónde están?', 'Cancelar la cita'], evento: { tipo: 'cita', cita: hecha } };
     }

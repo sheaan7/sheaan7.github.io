@@ -17,10 +17,10 @@ a{color:inherit}
 .barra nav{display:flex;align-items:center;gap:1.4rem;font-size:.95rem}
 .marca{display:flex;align-items:center;gap:.6rem;color:var(--fuerte);font-size:1.1rem;font-weight:600}
 .trazo{width:2.25rem;height:2.25rem;background:currentColor;mask:url(img/logos/shean-trazo.svg) center/contain no-repeat}
-#tema{font:inherit;padding:.45rem .5rem;border:1px solid var(--gris);border-radius:6px;background:var(--fondo);color:var(--fuerte)}
+#tema,#pais{font:inherit;padding:.45rem .5rem;border:1px solid var(--gris);border-radius:6px;background:var(--fondo);color:var(--fuerte)}
 .boton{display:inline-block;padding:.85rem 1.4rem;background:var(--fuerte);color:var(--fondo);font-weight:650;text-decoration:none;border-radius:6px;transition:background .2s}
 .boton:hover{background:light-dark(#3a3a3a,#cfcfcf)}
-.boton.chico{padding:.5rem .9rem}
+.boton.chico{white-space:nowrap;padding:.5rem .9rem}
 .enlace{font-weight:600;color:var(--fuerte);text-underline-offset:.3em}
 .acciones{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:1.6rem}
 

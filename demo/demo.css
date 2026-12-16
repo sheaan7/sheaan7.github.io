@@ -23,3 +23,5 @@ form svg{width:1.4rem;fill:light-dark(#fff,#0b141a)}
 .aviso-demo{margin-top:1.4rem;font-size:.95rem}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:52rem){.demo{grid-template-columns:1fr;padding-top:5rem}.charla{height:calc(100svh - 17rem);min-height:22rem}}
+.pais{margin-top:.8rem}
+#pais{max-width:100%}

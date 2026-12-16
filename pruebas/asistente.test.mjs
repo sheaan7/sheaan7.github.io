@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { crearAsistente } from '../demo/asistente.js';
+import { listaPaises, paisDeZona, preciosDe } from '../demo/paises.js';
 const miercoles = () => new Date(2026, 11, 16, 9, 0);
 const hablar = (reloj = miercoles) => { const a = crearAsistente(reloj); return (...m) => m.map(a.responder).at(-1); };
 
@@ -9,7 +10,7 @@ test('reserva completa, la hora deja de estar libre y se puede cancelar', () => 
   const horas = di('Hola, quiero un corte mañana').opciones;
   assert.ok(horas.length);
   di(horas[0]);
-  assert.match(di('Me llamo Ana').textos.at(-1), /Corte, jueves.*Ana.*18 €/);
+  assert.match(di('Me llamo Ana').textos.at(-1), /Corte, jueves.*Ana.*18\s€/);
   const r = di('sí');
   assert.equal(r.evento.tipo, 'cita');
   assert.equal(r.evento.cita.hora, horas[0]);
@@ -36,7 +37,7 @@ test('una pregunta a mitad de reserva no la pierde', () => {
 });
 test('pregunta y reserva en el mismo mensaje', () => {
   const r = hablar()('quiero un corte y saber precios');
-  assert.match(r.textos[0], /18 €/);
+  assert.match(r.textos[0], /18\s€/);
   assert.match(r.textos[1], /Qué día/);
   assert.equal(hablar()('¿cuánto cuesta el corte?').textos.length, 1);
 });
@@ -47,4 +48,12 @@ test('cambiar la hora, pedir una persona y mensajes raros', () => {
   assert.equal(hablar()('quiero hablar con una persona').evento.tipo, 'aviso');
   assert.match(hablar()('asdf').textos[0], /no lo sé/);
   assert.match(hablar()('corte mañana', h, '12345').textos.at(-1), /nombre de quién/);
+});
+test('cada país usa su moneda y sus precios', () => {
+  const zonas = { 'America/Bogota': 'CO', 'Europe/Madrid': 'ES', 'Atlantic/Canary': 'ES', 'America/Mexico_City': 'MX', 'America/Bahia_Banderas': 'MX', 'America/Bahia': 'BR', 'America/Argentina/Cordoba': 'AR', 'America/Phoenix': 'US', 'Europe/Paris': 'ES', 'Asia/Tokyo': 'US' };
+  for (const [zona, pais] of Object.entries(zonas)) assert.equal(paisDeZona(zona), pais, zona);
+  const di = crearAsistente(miercoles, 'CO').responder;
+  assert.match(di('precios').textos[0], /Corte: \$\s?30\.000/);
+  const tarifas = listaPaises().map(([pais]) => Object.values(preciosDe(pais)).join());
+  assert.equal(new Set(tarifas).size, tarifas.length);
 });
