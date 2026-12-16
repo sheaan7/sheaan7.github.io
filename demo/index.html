@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba el asistente de citas · Shean</title>
+<meta name="description" content="Habla con un asistente que da cita, responde precios y horarios, y mira lo que recibe el negocio.">
+<link rel="icon" href="../img/logos/shean.svg">
+<link rel="stylesheet" href="../estilos.css">
+<link rel="stylesheet" href="../chat.css">
+<link rel="stylesheet" href="demo.css">
+<script src="../tema.js"></script>
+<script type="module" src="demo.js"></script>
+</head>
+<body>
+<header class="barra"><a class="marca" href="../"><span class="trazo"></span>Shean</a><nav aria-label="Principal"><select id="tema" aria-label="Tema de color"><option value="sistema">Sistema</option><option value="claro">Claro</option><option value="oscuro">Oscuro</option></select><a class="boton chico" href="../#contacto">Quiero uno así</a></nav></header>
+<main class="demo">
+  <div class="intro-demo">
+    <h1>Pide una cita como lo haría tu cliente</h1>
+    <p>Peluquería Nube no existe, pero su asistente sí responde. Escribe con tus palabras o usa los botones.</p>
+  </div>
+  <section class="charla wa" aria-label="Chat con Peluquería Nube">
+    <div class="wa-cab"><span class="wa-foto" aria-hidden="true">PN</span><div><h2>Peluquería Nube</h2><span id="estado">en línea</span></div></div>
+    <div class="hilo wa-hilo" id="hilo" role="log" aria-live="polite" tabindex="0"></div>
+    <div class="opciones" id="opciones"></div>
+    <form id="formulario"><label class="oculto" for="mensaje">Tu mensaje</label><input id="mensaje" autocomplete="off" maxlength="200" placeholder="Escribe un mensaje"><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5v-7l9-1.5-9-1.5v-7L21.5 12z"/></svg></button></form>
+  </section>
+  <section class="negocio" aria-label="Lo que ve el negocio">
+    <h2>Lo que ve el negocio</h2>
+    <ul id="agenda" aria-live="polite"><li class="vacia">Cuando confirmes una cita, aparecerá aquí.</li></ul>
+    <p class="aviso-demo">Esta demo usa respuestas programadas y no guarda ni envía nada. La versión para tu negocio se conecta a tu calendario, a WhatsApp y a un modelo de IA.</p>
+  </section>
+</main>
+</body>
+</html>
