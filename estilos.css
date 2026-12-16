@@ -61,6 +61,8 @@ h1{font-size:clamp(2.2rem,5vw,4.3rem);margin-bottom:1.2rem}
 .proyecto{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:2rem 3rem;align-items:center;padding:3rem 0;border-bottom:1px solid var(--linea)}
 .proyecto:last-child{border:0}
 .proyecto img:not(.logo){width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--linea)}
+/* el logo de la finca es claro: fondo negro en los dos temas */
+.proyecto img.cliente{aspect-ratio:16/10;object-fit:contain;padding:6%;background:#0a0a0a}
 .stack{margin:.8rem 0}
 .proceso{padding-top:0}
 .proceso ol{padding:0;list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:2rem 3rem}
